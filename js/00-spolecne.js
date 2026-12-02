@@ -659,7 +659,7 @@ function zobrazPrihlaseni(){
   document.getElementById('aplikace').style.display='none';
   const p=document.getElementById('prihlaseni');
   p.style.display='flex';
-  document.getElementById('pr-email').focus();
+  document.getElementById('pr-email').focus({preventScroll:true});  // demo: on a low window the card starts at the top (role buttons), not scrolled to the field
 }
 function ukazKdoJsem(){
   const el=document.getElementById('kdo-jsem');

@@ -38,3 +38,8 @@
 /* ---------- small visual fixes for the demo ---------- */
 /* buttons inside numeric (monospace) table cells keep the interface font */
 td.r .btn,.num .btn{font-family:var(--sans)}
+/* Sign-in screen and dialogs on low windows: the demo roles make the sign-in card ~810 px tall. Centred with
+   align-items:center it was cut off at the top with no way to scroll. Auto margins centre it while it fits
+   and fall back to top-aligned, scrollable content when it does not. */
+.vstup,.okno{overflow-y:auto}
+.vstup-karta,.okno-karta{margin:auto}
