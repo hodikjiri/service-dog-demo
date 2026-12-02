@@ -1,0 +1,547 @@
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(pisma/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(pisma/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url(pisma/ibm-plex-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url(pisma/ibm-plex-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(pisma/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(pisma/ibm-plex-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(pisma/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(pisma/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(pisma/ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(pisma/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* ============ Service dog — appearance (since 4.3.0) ============
+   Clean, utilitarian, clinical, robust, calm.
+   Colour rule: the teal action colour only for controls; status colours only for status;
+   the company is marked by an abbreviation with a dot, not a flat colour. */
+:root{
+  --paper:#F4F6F7;
+  --surface:#FFFFFF;
+  --surface-2:#F8FAFA;
+  --ink:#1B2530;
+  --ink-2:#3A4651;
+  --ink-soft:#5A6773;
+  --line:#DDE2E6;
+  --line-strong:#C9D2D8;
+  --line-soft:#EDF0F2;
+  --accent:#0E5A6B;
+  --accent-hover:#0A4553;
+  --accent-soft:#E3EEF1;
+  --amber:#8A5200;
+  --amber-soft:#FBF1DE;
+  --green:#2F7A4F;
+  --green-soft:#E4F2E9;
+  --red:#A83232;
+  --red-soft:#FBE9E9;
+  --blue:#2C5FA8;
+  --blue-soft:#E6EEF9;
+  --neutral-soft:#EEF1F3;
+  --konzole:#5B2E91;        /* manager console (4.8.0) — different from the ordinary application */
+  --konzole-soft:#F0EAF7;
+  /* 4.10.0: formerly fixed colours, now tokens because of dark mode (light values unchanged) */
+  --accent-fill:#0E5A6B;        /* solid buttons and badges (text on them --on-accent) */
+  --accent-fill-hover:#0A4553;
+  --on-accent:#FFFFFF;
+  --placeholder:#66727D;
+  --danger-line:#E3BDBD;
+  --skoleni:#5E3E7B;
+  --skoleni-soft:#EFE9F5;
+  --overlay:rgba(27,37,48,.4);
+  --stin-okno:0 12px 40px rgba(27,37,48,.18);
+  --stin-lista:0 8px 28px rgba(27,37,48,.16);
+  --stin-pruh:0 4px 14px rgba(27,37,48,.08);
+  --toast-bg:#1B2530;
+  --toast-ink:#FFFFFF;
+  --toast-chyba:#A83232;
+  --toast-hover:rgba(255,255,255,.18);
+  --toast-okraj:none;          /* in dark mode a subtle border and shadow, so the message does not blend into the cards */
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,"Liberation Mono",monospace;
+  --sans:'IBM Plex Sans',"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --radius:6px;
+  --radius-lg:8px;
+}
+/* ============ Dark mode (4.10.0) ============
+   The same look as light: the same layout, typeface and colour roles, only dark values
+   (principles: KONTEXT section 3b, _prac/zadani-dark-mode.md). It is driven by color-scheme:
+   by the system, or by the choice in Settings (data-motiv on <html>, js/motiv.js).
+   A browser without light-dark() stays light. Print is always light. */
+@supports (color:light-dark(#000,#fff)){
+  :root{color-scheme:light dark;
+    --paper:light-dark(#F4F6F7, #12191F);
+    --surface:light-dark(#FFFFFF, #1A232B);
+    --surface-2:light-dark(#F8FAFA, #202A33);
+    --ink:light-dark(#1B2530, #E3E9ED);
+    --ink-2:light-dark(#3A4651, #C2CCD3);
+    --ink-soft:light-dark(#5A6773, #93A0AB);
+    --line:light-dark(#DDE2E6, #2E3A44);
+    --line-strong:light-dark(#C9D2D8, #3D4B57);
+    --line-soft:light-dark(#EDF0F2, #25303A);
+    --accent:light-dark(#0E5A6B, #5DB3C3);
+    --accent-hover:light-dark(#0A4553, #7CC6D3);
+    --accent-soft:light-dark(#E3EEF1, #173A43);
+    --amber:light-dark(#8A5200, #E0A84A);
+    --amber-soft:light-dark(#FBF1DE, #3A2C14);
+    --green:light-dark(#2F7A4F, #6CC08E);
+    --green-soft:light-dark(#E4F2E9, #16301F);
+    --red:light-dark(#A83232, #EE8A8A);
+    --red-soft:light-dark(#FBE9E9, #3D1D1F);
+    --blue:light-dark(#2C5FA8, #82AEEA);
+    --blue-soft:light-dark(#E6EEF9, #1A2B44);
+    --neutral-soft:light-dark(#EEF1F3, #26313A);
+    --konzole:light-dark(#5B2E91, #B48CE6);
+    --konzole-soft:light-dark(#F0EAF7, #2A1F3B);
+    --accent-fill:light-dark(#0E5A6B, #14707F);
+    --accent-fill-hover:light-dark(#0A4553, #0F5F6D);
+    --on-accent:light-dark(#FFFFFF, #FFFFFF);
+    --placeholder:light-dark(#66727D, #7E8B96);
+    --danger-line:light-dark(#E3BDBD, #6E3B3D);
+    --skoleni:light-dark(#5E3E7B, #C3A6DF);
+    --skoleni-soft:light-dark(#EFE9F5, #2C2238);
+    --overlay:light-dark(rgba(27,37,48,.4), rgba(5,9,12,.6));
+    --toast-bg:light-dark(#1B2530, #2B3843);
+    --toast-ink:light-dark(#FFFFFF, #F1F4F6);
+    --toast-chyba:light-dark(#A83232, #8E2D2D);
+    --toast-hover:light-dark(rgba(255,255,255,.18), rgba(255,255,255,.14));
+  }
+  :root[data-motiv="svetly"]{color-scheme:light}
+  :root[data-motiv="tmavy"]{color-scheme:dark}
+  @media (prefers-color-scheme:dark){ :root:not([data-motiv="svetly"]){--stin-okno:0 12px 40px rgba(0,0,0,.45);--stin-lista:0 8px 28px rgba(0,0,0,.4);--stin-pruh:0 4px 14px rgba(0,0,0,.3);--toast-okraj:0 0 0 1px #455462,0 8px 24px rgba(0,0,0,.45);} }
+  :root[data-motiv="tmavy"]{--stin-okno:0 12px 40px rgba(0,0,0,.45);--stin-lista:0 8px 28px rgba(0,0,0,.4);--stin-pruh:0 4px 14px rgba(0,0,0,.3);--toast-okraj:0 0 0 1px #455462,0 8px 24px rgba(0,0,0,.45);}
+}
+@media print{
+  :root,:root[data-motiv]{color-scheme:light !important}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+/* ---------- layout: side panel + content ---------- */
+.app{display:flex;min-height:100vh}
+.bocni{flex:0 0 232px;width:232px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--surface);
+  border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px;padding:20px 14px 16px;z-index:40}
+.znacka{display:flex;align-items:center;gap:10px;padding:0 6px}
+.znacka svg{flex:0 0 auto}
+.logo-pole{fill:var(--accent-fill)}
+.logo-cara{stroke:var(--on-accent)}
+.logo-oko{fill:var(--on-accent)}
+.znacka-text{display:flex;flex-direction:column;min-width:0}
+.znacka-nazev{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.znacka-firmy{font-size:11px;color:var(--ink-soft)}
+nav{display:flex;flex-direction:column;gap:14px}
+.nav-blok{display:flex;flex-direction:column;gap:2px}
+.nav-skupina{font-size:12px;font-weight:500;color:var(--ink-soft);padding:0 10px 4px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:0 10px;border:0;border-radius:var(--radius);
+  background:transparent;color:var(--ink-2);font-size:14px;text-align:left;cursor:pointer}
+nav button svg{flex:0 0 18px;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{background:var(--surface-2);color:var(--ink)}
+nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav button .nav-text{flex:1 1 auto}
+.nav-odznak{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent-fill);color:var(--on-accent);font-size:11px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center}
+.nav-odznak[hidden]{display:none}
+nav button.nav-hlavni{justify-content:center;min-height:40px;background:var(--accent-fill);color:var(--on-accent);font-weight:600;margin-bottom:2px}
+nav button.nav-hlavni:hover{background:var(--accent-fill-hover);color:var(--on-accent)}
+nav button.nav-hlavni.on{background:var(--accent-fill-hover);color:var(--on-accent)}
+.ucet{margin-top:auto;border-top:1px solid var(--line);padding:12px 4px 0;display:flex;flex-direction:column;gap:10px}
+.ucet-kdo{display:flex;align-items:center;gap:10px;min-width:0}
+.ucet-inicialy{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+#kdo-jsem{display:flex;flex-direction:column;min-width:0;font-size:12px;color:var(--ink-soft)}
+#kdo-jsem b{font-size:13px;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ucet-tlacitka{display:flex;gap:6px}
+.ucet-tlacitka .btn{flex:1 1 0}
+.spojeni{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft)}
+.spojeni::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green)}
+.spojeni.chyba{color:var(--red);font-weight:600}
+.spojeni.chyba::before{background:var(--red)}
+
+main{flex:1 1 auto;min-width:0;max-width:1320px;padding:28px 36px 80px}
+h2{font-size:22px;font-weight:600;line-height:1.3;margin:0 0 4px}
+h3{font-size:16px;font-weight:600;color:var(--ink);margin:26px 0 10px}
+.card>h3:first-child{margin-top:0}
+.sub{color:var(--ink-soft);font-size:14px;margin:0 0 20px}
+
+/* ---------- cards and forms ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 22px;margin-bottom:16px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row>*{flex:1 1 220px;min-width:0}
+label{display:block;font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:5px}
+input[type=text],input[type=date],input[type=email],input[type=number],input[type=password],input[type=datetime-local],input[type=search],input[type=tel],select,textarea{
+  width:100%;min-height:40px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--placeholder)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+input[disabled],select[disabled],textarea[disabled],input[readonly]{background:var(--surface-2);color:var(--ink-2)}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:16px;height:16px;vertical-align:-2px}
+input[type=number],.num{font-family:var(--mono);font-size:14px}
+textarea{min-height:80px;resize:vertical;line-height:1.5}
+.field{margin-bottom:14px}
+.hint{font-size:12px;color:var(--ink-soft);margin-top:5px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--accent-fill);
+  border-radius:var(--radius);background:var(--accent-fill);color:var(--on-accent);font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--accent-fill-hover);border-color:var(--accent-fill-hover)}
+.btn.ghost{background:var(--surface);color:var(--accent);border-color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.quiet{background:var(--surface);color:var(--ink);border-color:var(--line-strong);font-weight:500}
+.btn.quiet:hover{background:var(--surface-2);border-color:var(--ink-soft)}
+.btn.danger{background:var(--surface);color:var(--red);border-color:var(--danger-line);font-weight:500}
+.btn.danger:hover{background:var(--red-soft)}
+.btn.sm{min-height:32px;padding:0 12px;font-size:13px}
+.btn:disabled,.btn[disabled]{background:var(--neutral-soft);color:var(--ink-soft);border-color:var(--line);cursor:not-allowed}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* ---------- choices ---------- */
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick label{display:inline-flex;align-items:center;gap:8px;min-height:40px;border:1px solid var(--line-strong);background:var(--surface);
+  border-radius:var(--radius);padding:0 14px;margin:0;color:var(--ink);font-size:14px;font-weight:400;cursor:pointer}
+.pick label:hover{border-color:var(--ink-soft)}
+.pick label:has(input:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+/* ---------- labels: company by abbreviation with a dot, status by colour and text ---------- */
+.firma{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 7px;border:1px solid var(--line);border-radius:4px;background:var(--surface);
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--ink-2);vertical-align:middle;white-space:nowrap}
+.firma::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ink-soft)}
+.firma.nezname{border-style:dashed;color:var(--ink-soft)}
+.firma.nezname::before{display:none}
+.posta-radek{box-shadow:inset 3px 0 0 var(--line);padding-left:12px}
+.card.kand{border-top:3px solid var(--line)}
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;
+  background:var(--neutral-soft);color:var(--ink-2);margin-left:6px;vertical-align:middle;white-space:nowrap}
+.tag.nova,.tag.prirazena,.tag.dokoncena{margin-left:0}
+.tag.nova::before,.tag.prirazena::before,.tag.dokoncena::before,.tag.posledni::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.nova{background:var(--amber-soft);color:var(--amber)}
+.tag.prirazena{background:var(--blue-soft);color:var(--blue)}
+.tag.dokoncena{background:var(--green-soft);color:var(--green)}
+.tag.skoleni{background:var(--skoleni-soft);color:var(--skoleni)}
+.tag.upozorneni{background:var(--amber-soft);color:var(--amber)}
+.tag.chyba{background:var(--red-soft);color:var(--red)}
+.pill{font-family:var(--mono);font-size:12px;background:var(--neutral-soft);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.hlaska{padding:10px 14px;border-radius:var(--radius);font-size:13px;margin:8px 0 12px}
+.hlaska.chyba{background:var(--red-soft);color:var(--red)}
+.predtext{white-space:pre-wrap;font-family:var(--mono);font-size:12px;background:var(--surface-2);border:1px solid var(--line-soft);padding:12px;border-radius:var(--radius)}
+
+/* ---------- order list as a table ---------- */
+.obj-tabulka{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.obj-hlava,.order{display:grid;grid-template-columns:168px minmax(200px,1fr) 64px 112px 112px 104px;gap:14px;align-items:center;padding:0 20px}
+.obj-hlava{min-height:40px;border-bottom:1px solid var(--line);font-size:12px;font-weight:500;color:var(--ink-soft)}
+.order{width:100%;min-height:60px;padding-top:8px;padding-bottom:8px;border:0;border-bottom:1px solid var(--line-soft);background:var(--surface);
+  text-align:left;font-size:14px;cursor:pointer;color:var(--ink)}
+.order:last-child{border-bottom:0}
+.order:hover{background:var(--surface-2)}
+.order .o-cislo{display:flex;align-items:center;gap:8px;min-width:0}
+.order .o-cislo b{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--accent);white-space:nowrap}
+.order .o-kdo{display:flex;flex-direction:column;min-width:0}
+.order .o-kdo b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.o-mala{font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* second line of the Customer cell: the city and subject are truncated, the labels always stay whole */
+.o-radek2{display:flex;align-items:center;gap:6px;min-width:0}
+.o-radek2 .o-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o-radek2 .o-stitek{flex:none;height:18px;padding:0 6px}
+.o-tech{margin-top:1px}
+.seznam-dalsi{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0 2px}
+.seznam-dalsi .hint{margin:0}
+.o-r{text-align:right}
+.o-termin.po{color:var(--red);font-weight:600}
+.o-nikdo{color:var(--amber);font-style:italic}
+.obj-hlava .o-r{text-align:right}
+.segment{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg)}
+.segment button{min-height:34px;padding:0 14px;border:0;border-radius:var(--radius);background:transparent;color:var(--ink-2);font-size:14px;cursor:pointer;white-space:nowrap}
+.segment button span{color:var(--ink-soft);margin-left:4px}
+.segment button:hover{background:var(--surface-2)}
+.segment button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.segment button.on span{color:var(--accent)}
+.filtry{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:12px}
+.filtry .field{margin:0}
+.stitek-filtru{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);background:var(--accent-soft);border-radius:var(--radius);padding:4px 10px;margin:0 0 10px}
+
+/* ---------- dashboard ---------- */
+.ns-hlava{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+.ns-dlazdice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.dl{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-lg);text-align:left;cursor:pointer;color:var(--ink)}
+.dl:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.dl-nazev{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft)}
+.dl-ikona{width:26px;height:26px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent)}
+.dl-ikona svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl-cislo{font-size:34px;font-weight:600;line-height:1.1}
+.dl-popis{font-size:13px;color:var(--ink-soft)}
+.dl-odkaz{margin-top:4px;font-size:13px;font-weight:600;color:var(--accent)}
+.dl.jantar .dl-ikona{background:var(--amber-soft);color:var(--amber)}
+.dl.jantar .dl-cislo{color:var(--amber)}
+.dl.cervena .dl-ikona{background:var(--red-soft);color:var(--red)}
+.dl.cervena .dl-cislo{color:var(--red)}
+.dl.nula .dl-cislo{color:var(--ink-soft)}
+.ns-sloupce{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.panel-hlava{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.panel-hlava h3{margin:0}
+.panel-hlava span{font-size:13px;color:var(--ink-soft)}
+.ns-radek{display:flex;align-items:center;gap:14px;padding:11px 20px;border-bottom:1px solid var(--line-soft)}
+.ns-radek:last-child{border-bottom:0}
+.ns-znak{flex:0 0 30px;height:30px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-weight:700}
+.ns-znak.cervena{background:var(--red-soft);color:var(--red)}
+.ns-znak.jantar{background:var(--amber-soft);color:var(--amber)}
+.ns-znak.modra{background:var(--accent-soft);color:var(--accent)}
+.ns-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.ns-text b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns-text .kod{font-family:var(--mono);font-size:12px;color:var(--ink-soft);font-weight:400;margin-right:8px}
+.ns-duvod{font-size:13px;color:var(--ink-soft)}
+.ns-duvod.cervena{color:var(--red)}
+.ns-btk-kdy{flex:0 0 auto;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px;background:var(--amber-soft);color:var(--amber)}
+.ns-btk-kdy.prosla{background:var(--red-soft);color:var(--red)}
+.ns-prazdno{padding:22px 20px;color:var(--ink-soft);font-size:14px}
+
+/* ---------- price calculation ---------- */
+.readout{font-family:var(--mono);background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:var(--radius-lg);padding:14px 16px;font-size:13px;line-height:1.9}
+.readout b{color:var(--ink);font-weight:500}
+.readout .lbl{color:var(--ink-soft);display:inline-block;min-width:170px;font-family:var(--sans)}
+.total{font-size:18px;color:var(--accent);font-weight:600}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-size:12px;font-weight:500;color:var(--ink-soft);border-bottom-color:var(--line);vertical-align:bottom}
+td.r,th.r{text-align:right}
+td.c,th.c{text-align:center}
+/* editing the order details in the detail view (4.5) */
+.udaje-formular{padding-top:4px}
+.udaje-formular textarea{min-height:70px}
+.pr-identita{padding-bottom:6px;border-bottom:1px dashed var(--line);margin-bottom:6px}
+td.r{font-family:var(--mono);font-size:13px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2>*{min-width:0}   /* otherwise a table inside stretches the column and the whole page */
+main{min-width:0}
+.empty{border:1px dashed var(--line-strong);background:var(--surface);border-radius:var(--radius-lg);padding:32px;text-align:center;color:var(--ink-soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-ink);padding:11px 18px;border-radius:var(--radius-lg);
+  display:flex;align-items:flex-start;gap:12px;
+  opacity:0;pointer-events:none;transition:opacity .2s;z-index:250;box-shadow:var(--toast-okraj);font-size:14px;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1}
+/* an error message stays until the person closes it with the cross */
+.toast.chyba{background:var(--toast-chyba)}
+.toast.chyba.on{pointer-events:auto}
+.toast-text{min-width:0;overflow-wrap:anywhere}
+.toast-zavrit{flex:none;margin:-6px -10px -6px 0;min-width:32px;min-height:32px;border:0;border-radius:var(--radius);background:transparent;color:var(--toast-ink);font-size:22px;line-height:1;cursor:pointer}
+.toast-zavrit:hover{background:var(--toast-hover)}
+.toast-zavrit:focus-visible{outline:2px solid var(--toast-ink);outline-offset:1px}
+.toast-zavrit[hidden]{display:none}
+.hidden{display:none !important}
+
+/* ---------- collapsible cards (Settings, work per device) ---------- */
+details.sekce{padding:0}
+details.sekce>summary{list-style:none;cursor:pointer;min-height:52px;padding:14px 20px;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:var(--ink)}
+details.sekce>summary::-webkit-details-marker{display:none}
+details.sekce>summary::before{content:'';flex:0 0 auto;width:0;height:0;border-left:6px solid var(--ink-soft);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+details.sekce[open]>summary::before{transform:rotate(90deg)}
+details.sekce>summary:hover{color:var(--accent)}
+details.sekce>summary:hover::before{border-left-color:var(--accent)}
+details.sekce[open]>summary{border-bottom:1px solid var(--line)}
+details.sekce .sekce-telo{padding:18px 20px 20px}
+details.sekce .sekce-poznamka{margin-left:auto;text-align:right;font-weight:400;font-size:12px;color:var(--ink-soft)}
+details.pristroj-prace>summary{cursor:pointer}
+
+/* ---------- sign-in and dialogs ---------- */
+.vstup{position:fixed;inset:0;background:var(--paper);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.vstup-karta{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:32px;max-width:380px;width:100%}
+.vstup-znacka{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.vstup-znacka b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.vstup-znacka span{font-size:13px;color:var(--ink-soft)}
+.vstup [hidden]{display:none !important}
+.vstup-titulek{font-size:18px;font-weight:600;margin-bottom:4px}
+.vstup-popis{font-size:13px;color:var(--ink-soft);margin:0 0 16px}
+.vstup-info{background:var(--green-soft);color:var(--green);font-size:13px;border-radius:6px;padding:8px 10px;margin-bottom:14px}
+.vstup-odkazy{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.vstup-odkazy .vstup-odkaz:only-child{margin:0 auto}
+.vstup-odkaz{background:none;border:0;padding:6px 2px;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.vstup-odkaz:hover{color:var(--ink)}
+.okno{position:fixed;inset:0;background:var(--overlay);z-index:210;align-items:center;justify-content:center;padding:20px}
+.okno-karta{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;max-width:380px;width:100%;box-shadow:var(--stin-okno)}
+.okno-titulek{font-size:18px;font-weight:600;margin-bottom:4px}
+.okno-text{font-size:13px;color:var(--ink-soft);margin-bottom:18px}
+.okno-popis{font-size:14px;line-height:1.5;color:var(--ink-2)}
+.okno-chyba{min-height:18px;margin-bottom:8px;font-size:13px;color:var(--red)}
+.okno-tlacitka{flex-wrap:wrap;margin-top:18px}
+/* the sign-in after session expiry lies above all other windows */
+#prihlaseni-okno{z-index:230}
+/* Settings: the last backup and the progress of restoring from a backup */
+.zaloha-posledni{margin:0 0 12px;padding:9px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2);font-size:13px;color:var(--ink-2)}
+.zaloha-posledni.ok{background:var(--green-soft);border-color:transparent;color:var(--green)}
+.zaloha-posledni.varovani{background:var(--amber-soft);border-color:transparent;color:var(--amber);font-weight:500}
+.zaloha-stav{margin-top:10px;padding:10px 12px;border-radius:var(--radius);font-size:13px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+.zaloha-stav[hidden]{display:none}
+.zaloha-stav b{display:block;margin-bottom:2px}
+.zaloha-stav.prubeh{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.zaloha-stav.ok{background:var(--green-soft);border-color:transparent;color:var(--green)}
+.zaloha-stav.varovani{background:var(--amber-soft);border-color:transparent;color:var(--amber)}
+.zaloha-stav.chyba{background:var(--red-soft);border-color:transparent;color:var(--red);font-weight:500}
+.hlaska.upozorneni-cizi{background:var(--amber-soft);color:var(--amber)}
+
+/* ---------- narrow screens (tablet, phone) ---------- */
+@media (max-width:1180px){
+  .obj-hlava,.order{grid-template-columns:minmax(150px,170px) minmax(200px,1fr) 112px 112px}
+  .o-pristroje,.o-cena{display:none}
+  .ns-dlazdice{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:901px) and (max-width:1010px){
+  /* the side panel still takes up space — Customer gets the rest, but at least enough not to overflow */
+  .obj-hlava,.order{grid-template-columns:minmax(138px,150px) minmax(0,1fr) 104px 104px;gap:12px;padding:0 14px}
+}
+@media (max-width:900px){
+  .app{flex-direction:column}
+  .bocni{position:sticky;top:0;width:auto;height:auto;flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;
+    padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+  .znacka{padding:0}
+  .znacka-firmy{display:none}
+  nav{order:3;width:100%;flex-direction:row;gap:4px;overflow-x:auto;padding-bottom:2px}
+  .nav-blok{display:contents}
+  .nav-skupina{display:none}
+  nav button{width:auto;flex:0 0 auto;min-height:40px;white-space:nowrap}
+  nav button.nav-hlavni{margin:0;padding:0 14px}
+  .ucet{margin:0 0 0 auto;border:0;padding:0;flex-direction:row;align-items:center}
+  .ucet-inicialy,#kdo-jsem{display:none}
+  .spojeni:not(.chyba){display:none}
+  .ucet-tlacitka .btn{min-height:36px;padding:0 10px}
+  .ucet-tlacitka .btn{flex:0 0 auto}
+  main{padding:18px 14px 80px}
+  .ns-sloupce{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .obj-hlava{display:none}
+  .order{grid-template-columns:1fr auto;gap:4px 12px;padding:12px 16px}
+  .order .o-cislo{grid-column:1}
+  .order .o-stav{grid-column:2;grid-row:1;justify-self:end}
+  .order .o-kdo{grid-column:1 / 3}
+  .order .o-termin,.order .o-technik{grid-column:auto;font-size:13px}
+  .ns-dlazdice{grid-template-columns:1fr 1fr;gap:10px}
+  .dl{padding:14px}
+  .dl-cislo{font-size:28px}
+  h2{font-size:20px}
+}
+@media (pointer:coarse){
+  .btn{min-height:44px}
+  .btn.sm{min-height:40px}
+  input[type=text],input[type=date],input[type=email],input[type=number],input[type=password],input[type=datetime-local],select{min-height:44px}
+  nav button{min-height:44px}
+  .pick label{min-height:44px}
+}
+
+/* ---------- print ---------- */
+#print{display:none}
+/* Print: the application is not rendered at all when printing (otherwise an empty first page appeared)
+   and every page gets numbering. */
+@page{margin:14mm 12mm 16mm;@bottom-right{content:"Page " counter(page) " of " counter(pages);font-size:9px}}
+@media print{
+  .app,#aplikace{display:none !important}
+  .okno,.vstup{display:none !important}
+  body{background:#fff}
+  .bocni,nav,main,.toast{display:none !important}
+  #print{display:block;font-size:12px;color:#000;font-family:var(--sans)}
+  #print h1{font-size:19px;margin:0 0 2px}
+  #print table{font-size:12px}
+  #print th,#print td{border-bottom:1px solid #999;padding:5px 6px;color:#000}
+  #print th{font-weight:600}
+  #print .box{border:1px solid #999;padding:8px 10px}
+}
+body.drag-aktivni{outline:3px dashed var(--accent);outline-offset:-6px}
+body.drag-aktivni::after{content:'Drop a file anywhere — the order will be loaded';position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--accent-fill);color:var(--on-accent);padding:8px 18px;border-radius:20px;font-size:14px;z-index:99}
+
+/* ---- detail: unsaved changes (4.4) ---- */
+.stav-casti{display:inline-flex;align-items:center;height:20px;padding:0 8px;margin-left:8px;border-radius:999px;font-size:12px;font-weight:500;vertical-align:middle}
+.stav-casti:empty{display:none}
+.stav-casti.neulozeno{background:var(--amber-soft);color:var(--amber)}
+.stav-casti.ulozeno{background:var(--green-soft);color:var(--green)}
+.ulozit-lista{position:sticky;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:16px;padding:12px 16px;background:var(--surface);border:1px solid var(--amber);border-left:4px solid var(--amber);
+  border-radius:var(--radius-lg);box-shadow:var(--stin-lista)}
+.ulozit-lista[hidden]{display:none}
+.ulozit-lista .ul-text{display:flex;flex-direction:column;gap:2px;font-size:14px;min-width:0}
+.ulozit-lista .ul-text span{font-size:13px;color:var(--ink-2)}
+.ulozit-lista .ul-tlacitka{display:flex;gap:8px;flex-wrap:wrap}
+body.ma-listu .toast{bottom:96px}
+.hlaska.upozorneni-cizi{background:var(--amber-soft);color:var(--ink);border-left:4px solid var(--amber)}
+@media print{.ulozit-lista{display:none !important}}
+
+/* ---- 4.4.1 / 4.4.3: tables, providers, part labels ---- */
+.dil-popisek{display:block;font-size:11px;color:var(--ink-soft);margin-bottom:2px}
+/* Every table on screen is in a wrapper that, when there is not enough room,
+   scrolls sideways — the content never overflows the edge of the card. */
+.tabulka-obal{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabulka-obal>table{margin:0}
+.posk-tabulka{width:100%}
+.posk-tabulka th,.posk-tabulka td{padding-left:8px;padding-right:8px;vertical-align:top}
+.posk-tabulka td{padding-top:8px;padding-bottom:8px}
+.posk-tabulka .c{text-align:center}
+.posk-tabulka td.c{padding-top:16px}
+.posk-tabulka input[type=text],.posk-tabulka input[type=number]{min-height:34px;padding:4px 8px;border-color:transparent;background:transparent}
+.posk-tabulka input[type=text]:hover,.posk-tabulka input[type=number]:hover,.posk-tabulka input:focus{border-color:var(--line-strong);background:var(--surface)}
+.posk-tabulka .pp-nazev-bunka{width:48%;min-width:180px}
+.posk-tabulka .pp-mesto-bunka{width:22%;min-width:120px}
+.posk-tabulka .pp-nazev,.posk-tabulka .pp-mesto{width:100%}
+.posk-tabulka .pp-odkazy,.posk-tabulka .pp-oblast{font-size:12px;color:var(--ink-soft);padding:2px 8px 0}
+.posk-tabulka .pp-km-praha,.posk-tabulka .pp-km-ivan{width:74px;text-align:right}
+.posk-tabulka .pp-akce{white-space:nowrap;text-align:right}
+.posk-tabulka .pp-akce .btn+.btn{margin-left:6px}
+.posk-tabulka tr.zmenen td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
+.posk-tabulka tr.posk-novy td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+/* Detail: Order and Prices side by side only where they fit. */
+@media (max-width:1280px){ #v-detail .grid2{grid-template-columns:1fr} }
+
+/* ---- 4.4.2: collapsed devices in the detail ---- */
+.pristroj-prace{padding-top:14px;padding-bottom:14px}
+.pristroj-prace>summary.pr-hlava{cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-weight:600;list-style:none}
+.pristroj-prace>summary.pr-hlava::-webkit-details-marker{display:none}
+.pristroj-prace>summary.pr-hlava::before{content:'▸';color:var(--ink-soft);width:14px;flex:0 0 14px;transition:transform .15s}
+.pristroj-prace[open]>summary.pr-hlava::before{transform:rotate(90deg)}
+.pristroj-prace[open]>summary.pr-hlava{margin-bottom:6px}
+.pr-titulek{min-width:0;overflow-wrap:anywhere}
+.pr-hlava .pr-odebrat{margin-left:auto;padding:1px 8px}
+.pr-stav{display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500}
+.pr-stav:empty{display:none}
+.pr-stav.hotovo{background:var(--green-soft);color:var(--green)}
+.pr-stav.chybi{background:var(--amber-soft);color:var(--amber)}
+.pr-stav.nezacato{background:var(--paper);color:var(--ink-soft);border:1px solid var(--line)}
+.pristroj-prace[data-stav=hotovo]:not([open]){box-shadow:inset 3px 0 0 var(--green)}
+.pristroj-prace[data-stav=chybi]:not([open]){box-shadow:inset 3px 0 0 var(--amber)}
+.prace-lista{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin:0 0 10px;padding:10px 14px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg)}
+.prace-lista-tl{display:flex;gap:6px;flex-wrap:wrap}
+@media (min-width:901px){ .prace-lista{position:sticky;top:8px;z-index:20;box-shadow:var(--stin-pruh)} }
+.pristroje-souhrn{margin-top:18px}
+.pristroje-souhrn>summary{cursor:pointer;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;list-style:none}
+.pristroje-souhrn>summary::-webkit-details-marker{display:none}
+.pristroje-souhrn>summary::before{content:'▸';color:var(--ink-soft);transition:transform .15s}
+.pristroje-souhrn[open]>summary::before{transform:rotate(90deg)}
+.pristroje-souhrn[open] .ps-napoveda{display:none}
+.pristroje-souhrn table{margin-top:8px}
+.pristroj-prace:not([open]){margin-bottom:8px;padding-top:10px;padding-bottom:10px}
+.pr-hlava .pr-odebrat{background:none;border-color:transparent;color:var(--red);font-weight:500}
+.pr-hlava .pr-odebrat:hover{border-color:var(--red)}
+
+/* ---------- Settings and manager console (4.8.0) ---------- */
+.ucet-udaje{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0 0 10px}
+.ucet-udaje dt{color:var(--ink-soft)}
+.ucet-udaje dd{margin:0;overflow-wrap:anywhere}
+.motiv-volba{margin-top:2px}
+.heslo-hlaska{font-size:13px;min-height:20px;margin:6px 0}
+.karta-konzole{border-left:4px solid var(--konzole)}
+.konzole-pruh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 18px;padding:10px 14px;
+  border:1px solid var(--konzole);border-left-width:4px;border-radius:var(--radius-lg);background:var(--konzole-soft);color:var(--konzole)}
+@media (min-width:901px){ .konzole-pruh{position:sticky;top:8px;z-index:20;box-shadow:var(--stin-pruh)} }
+.konzole-pruh-tlacitka{display:flex;flex-wrap:wrap;gap:8px}
+#konzole-odpocet{font-family:var(--mono);font-weight:600}
+.konzole-pruh-zamcena,.konzole-pruh-odemknout{display:none}
+.konzole-pruh.zamcena{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+.konzole-pruh.zamcena .konzole-pruh-otevrena{display:none}
+.konzole-pruh.zamcena .konzole-pruh-zamcena{display:inline}
+.konzole-pruh.zamcena .konzole-pruh-odemknout{display:inline-flex}
+.zurnal-tabulka{width:100%;font-size:13px}
+.zurnal-tabulka th,.zurnal-tabulka td{padding:6px 8px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line-soft)}
+.zurnal-tabulka .zurnal-kdy{white-space:nowrap;font-family:var(--mono)}
+@media print{ .konzole-pruh{display:none !important} }
+
+/* ---------- read-only mode (4.11.0, Viewer role, js/02-jen-cteni.js) ----------
+   Buttons that would change something are not shown to the viewer; fields stay visible, only locked. */
+body.jen-cteni button[data-jc]{display:none !important}

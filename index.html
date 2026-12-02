@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Content Security Policy: only this site's own scripts, styles, fonts and images may load; no inline
+     scripts, no third-party content, no forms posting elsewhere. Inline styles stay allowed (the interface
+     uses style attributes). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service dog</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F6F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12191F" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="demo.css">
+<script src="js/motiv.js"></script>
+</head>
+<body>
+
+<div id="prihlaseni" class="vstup">
+  <div class="vstup-karta">
+    <div class="vstup-znacka"><svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-pole" width="28" height="28" rx="7" fill="#0E5A6B"/><path d="M8 21.5V12.5L10.5 6.8l3 4.7H18l3.6 3.2V17.2h-4.6l-2 4.3z" class="logo-cara" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><circle class="logo-oko" cx="16.2" cy="13.8" r="1" fill="#fff"/></svg><div><b>Service dog</b><span>Medoryx s.r.o.</span></div></div>
+    <div id="pr-panel">
+      <div id="pr-info" class="vstup-info" role="status" hidden></div>
+      <div class="field"><label for="pr-email">Email</label><input type="email" id="pr-email" autocomplete="username"></div>
+      <div class="field"><label for="pr-heslo">Password</label><input type="password" id="pr-heslo" autocomplete="current-password"></div>
+      <div id="pr-chyba" role="alert" style="color:var(--red);font-size:13px;min-height:20px;margin:6px 0"></div>
+      <button class="btn" id="pr-tlacitko" type="button" style="width:100%">Sign in</button>
+      <div class="vstup-odkazy"><button class="vstup-odkaz" id="pr-zapomenute" type="button">Forgot my password</button></div>
+    </div>
+    <!-- Forgotten password (4.7.0): 1) email → code, 2) code + new password -->
+    <div id="ob-panel" hidden>
+      <div class="vstup-titulek" id="ob-titulek">Password reset</div>
+      <p class="vstup-popis" id="ob-popis"></p>
+      <div class="field"><label for="ob-email">Email</label><input type="email" id="ob-email" autocomplete="username"></div>
+      <div id="ob-krok2" hidden>
+        <div class="field"><label for="ob-kod">Code from the email</label><input type="text" id="ob-kod" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCD-EFGH"></div>
+        <div class="field"><label for="ob-heslo">New password (at least 8 characters)</label><input type="password" id="ob-heslo" autocomplete="new-password"></div>
+        <div class="field"><label for="ob-heslo2">New password again</label><input type="password" id="ob-heslo2" autocomplete="new-password"></div>
+      </div>
+      <div id="ob-chyba" role="alert" style="color:var(--red);font-size:13px;min-height:20px;margin:6px 0"></div>
+      <button class="btn" id="ob-tlacitko" type="button" style="width:100%">Send code</button>
+      <div class="vstup-odkazy">
+        <button class="vstup-odkaz" id="ob-zpet" type="button">Back to sign-in</button>
+        <button class="vstup-odkaz" id="ob-mam-kod" type="button">I already have a code</button>
+        <button class="vstup-odkaz" id="ob-znovu" type="button" hidden>Send a new code</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Entering the manager console (4.8.0): the password of the signed-in account again. -->
+<div id="konzole-okno" class="okno" style="display:none" role="dialog" aria-modal="true" aria-labelledby="ko-titulek" aria-describedby="ko-popis">
+  <form class="okno-karta" id="konzole-formular" novalidate>
+    <div id="ko-titulek" class="okno-titulek">Manager console</div>
+    <div id="ko-popis" class="okno-text">To enter the console, enter your password again. The console locks after 15 minutes of inactivity, and after an hour at the latest.</div>
+    <input type="email" id="ko-email" autocomplete="username" hidden>
+    <div class="field"><label for="ko-heslo">Password</label><input type="password" id="ko-heslo" autocomplete="current-password"></div>
+    <div id="ko-chyba" class="okno-chyba" role="alert"></div>
+    <div class="btns"><button class="btn" id="ko-tlacitko" type="submit">Enter</button>
+      <button class="btn quiet" id="ko-zrusit" type="button">Cancel</button></div>
+  </form>
+</div>
+
+<!-- Sign-in expired while running: a window over the application, work in progress stays underneath. -->
+<div id="prihlaseni-okno" class="okno okno-prihlaseni" style="display:none" role="dialog" aria-modal="true" aria-labelledby="pro-titulek" aria-describedby="pro-popis">
+  <form class="okno-karta" id="prihlaseni-formular" novalidate>
+    <div id="pro-titulek" class="okno-titulek">Sign-in expired — sign in again, changes in progress are kept</div>
+    <div id="pro-popis" class="okno-text">Whatever you were typing stays on screen and will be saved after you sign in.</div>
+    <div class="field"><label for="pro-email">Email</label><input type="email" id="pro-email" autocomplete="username"></div>
+    <div class="field"><label for="pro-heslo">Password</label><input type="password" id="pro-heslo" autocomplete="current-password"></div>
+    <div id="pro-chyba" class="okno-chyba" role="alert"></div>
+    <div class="btns"><button class="btn" id="pro-tlacitko" type="submit">Sign in</button></div>
+  </form>
+</div>
+
+<div id="aplikace" class="app" style="display:none">
+  <aside class="bocni">
+    <div class="znacka"><svg width="32" height="32" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-pole" width="28" height="28" rx="7" fill="#0E5A6B"/><path d="M8 21.5V12.5L10.5 6.8l3 4.7H18l3.6 3.2V17.2h-4.6l-2 4.3z" class="logo-cara" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><circle class="logo-oko" cx="16.2" cy="13.8" r="1" fill="#fff"/></svg><div class="znacka-text"><span class="znacka-nazev">Service dog</span><span class="znacka-firmy">Medoryx s.r.o.</span></div></div>
+    <nav aria-label="Main navigation">
+      <button type="button" data-view="nova" class="nav-hlavni"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.2"><path d="M12 5v14M5 12h14"/></svg><span>New order</span></button>
+      <div class="nav-blok"><div class="nav-skupina">Work</div>
+      <button type="button" data-view="nastenka"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span class="nav-text">Dashboard</span></button>
+      <button type="button" data-view="seznam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span class="nav-text">Orders</span></button>
+      <button type="button" data-view="btk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="nav-text">Inspection calendar</span></button>
+      </div>
+      <div class="nav-blok"><div class="nav-skupina">Intake</div>
+      <button type="button" data-view="mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13h5l1.5 3h5L16 13h5"/></svg><span class="nav-text">Inbox</span><span class="nav-odznak" id="posta-odznak" hidden></span></button>
+      </div>
+      <div class="nav-blok"><div class="nav-skupina">Registry</div>
+      <button type="button" data-view="poskytovatele"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9.5 21v-4h5v4M12 6.5v4M10 8.5h4"/></svg><span class="nav-text">Providers</span></button>
+      <button type="button" data-view="pristroje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M6 10.5h3l1.5-2.5 3 5 1.5-2.5h3M9 20.5h6"/></svg><span class="nav-text">Devices</span></button>
+      <button type="button" data-view="sklad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5l9-4.5 9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></svg><span class="nav-text">Spare parts</span></button>
+      </div>
+      <div class="nav-blok"><div class="nav-skupina">Management</div>
+      <button type="button" data-view="prehled"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg><span class="nav-text">Overview</span></button>
+      <button type="button" data-view="nastaveni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="nav-text">Settings</span></button>
+      </div>
+    </nav>
+    <div class="ucet">
+      <div class="ucet-kdo"><span class="ucet-inicialy" id="ucet-inicialy" aria-hidden="true"></span><span id="kdo-jsem"></span></div>
+      <span id="spojeni" class="spojeni">Connected to server</span>
+      <div class="ucet-tlacitka">
+        <button class="btn quiet sm" id="odhlasit" type="button">Sign out</button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <section id="v-nastenka" class="hidden"></section>
+    <section id="v-seznam"></section>
+    <section id="v-prehled" class="hidden"></section>
+    <section id="v-nova" class="hidden"></section>
+    <section id="v-mail" class="hidden"></section>
+    <section id="v-poskytovatele" class="hidden"></section>
+    <section id="v-pristroje" class="hidden"></section>
+    <section id="v-sklad" class="hidden"></section>
+    <section id="v-btk" class="hidden"></section>
+    <section id="v-detail" class="hidden"></section>
+    <section id="v-nastaveni" class="hidden"></section>
+    <section id="v-konzole" class="hidden"></section>
+  </main>
+</div>
+
+<div id="print"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-text"></span><button type="button" class="toast-zavrit" aria-label="Close message" hidden>×</button></div>
+<!-- Shared provider autocomplete lists (filled by obnovDatalisty in 00-spolecne.js) -->
+<datalist id="posk-seznam"></datalist>
+<datalist id="poskytovatele"></datalist>
+
+<script src="js/00-spolecne.js"></script>
+<script src="js/02-jen-cteni.js"></script>
+<script src="js/05-vypocty.js"></script>
+<script src="js/10-mesta.js"></script>
+<script src="js/20-posta.js"></script>
+<script src="js/30-seznam.js"></script>
+<script src="js/32-nastenka.js"></script>
+<script src="js/40-nova.js"></script>
+<script src="js/42-prace.js"></script>
+<script src="js/45-detail.js"></script>
+<script src="js/50-tisk.js"></script>
+<script src="js/60-poskytovatele.js"></script>
+<script src="js/65-pristroje.js"></script>
+<script src="js/66-btk.js"></script>
+<script src="js/67-sklad.js"></script>
+<script src="js/70-nastaveni.js"></script>
+<script src="js/72-konzole.js"></script>
+<!-- demo: the “server” runs in the browser -->
+<script src="js/demo/00-jadro.js"></script>
+<script src="js/demo/10-db.js"></script>
+<script src="js/demo/20-pristroje.js"></script>
+<script src="js/demo/22-sklad.js"></script>
+<script src="js/demo/25-nahrady.js"></script>
+<script src="js/demo/30-server.js"></script>
+<script src="js/demo/38-data-obsah.js"></script>
+<script src="js/demo/40-data.js"></script>
+<script src="js/demo/90-start.js"></script>
+<script src="js/demo/95-demo.js"></script>
+<script src="js/99-start.js"></script>
+</body>
+</html>
