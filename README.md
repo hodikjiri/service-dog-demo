@@ -9,6 +9,14 @@ safety-inspection deadlines, spare-parts stock and a manager console.
 The demo is a frozen copy of the real application (version 4.11.0) with everything company-specific
 replaced: the supplier *Medoryx s.r.o.*, its customers, people, devices and orders are fictional.
 
+## How it was built
+
+Service dog is **vibe-coded**: the code was written by an AI coding agent (Claude Code), not by hand.
+My part was everything around it: discussing the business process and the solution with the company's
+management and technicians, turning that into requirements, deciding how the application should work
+and look, reviewing each version and testing it. The real application is currently being tested by the
+company's technicians.
+
 ## What to try
 
 Pick a role on the sign-in screen — each one sees a different application.
